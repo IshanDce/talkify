@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:talkify_flutter_app/theme/app_theme.dart';
-import 'voice_call_screen.dart';
+import 'active_call_screen.dart';
 
 class ChatScreen extends StatefulWidget {
   final String name;
@@ -99,7 +99,7 @@ class _ChatScreenState extends State<ChatScreen> {
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (_) => VoiceCallScreen(
+                  builder: (_) => ActiveCallScreen(
                     name: widget.name,
                     avatarUrl: widget.avatarUrl,
                   ),

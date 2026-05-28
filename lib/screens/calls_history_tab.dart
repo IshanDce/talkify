@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:talkify_flutter_app/theme/app_theme.dart';
+import 'active_call_screen.dart';
+import 'voice_call_screen.dart';
 
 class CallsHistoryTab extends StatefulWidget {
   const CallsHistoryTab({super.key});
@@ -203,7 +205,28 @@ class _CallsHistoryTabState extends State<CallsHistoryTab> {
     }
 
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        final defaultAvatar = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCyP9Ctu8OV7AKedona6DIUfFhoyHF63WVBg0wvhfphFIL1LI5iv88A4A4yPYJILqL70WYPkn3mUByW4-Q2AyiuK2mWK0qEqiQBEYa1aroyTKWLWnYeOtuc7qYeLz2emTiv5aL6obeICJRPXlAocnmFL30lD86Ga9gDNkZ9H2AHph_GaVBRZrB1tT_zPb1JD1dL8kG0Ggqn51YtnUAfG7o_COedtAhmWAUlVrPcKL9Wbn-dNDZ8fOQrXPapdmskTmjj3Hi8wE38J8E';
+        if (type == CallType.incoming || type == CallType.missed) {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => VoiceCallScreen(
+                name: name,
+                avatarUrl: avatarUrl ?? defaultAvatar,
+              ),
+            ),
+          );
+        } else {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => ActiveCallScreen(
+                name: name,
+                avatarUrl: avatarUrl ?? defaultAvatar,
+              ),
+            ),
+          );
+        }
+      },
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12.0),
@@ -274,7 +297,17 @@ class _CallsHistoryTabState extends State<CallsHistoryTab> {
             ),
             IconButton(
               icon: Icon(actionIcon, color: AppColors.primary),
-              onPressed: () {},
+              onPressed: () {
+                final defaultAvatar = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCyP9Ctu8OV7AKedona6DIUfFhoyHF63WVBg0wvhfphFIL1LI5iv88A4A4yPYJILqL70WYPkn3mUByW4-Q2AyiuK2mWK0qEqiQBEYa1aroyTKWLWnYeOtuc7qYeLz2emTiv5aL6obeICJRPXlAocnmFL30lD86Ga9gDNkZ9H2AHph_GaVBRZrB1tT_zPb1JD1dL8kG0Ggqn51YtnUAfG7o_COedtAhmWAUlVrPcKL9Wbn-dNDZ8fOQrXPapdmskTmjj3Hi8wE38J8E';
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ActiveCallScreen(
+                      name: name,
+                      avatarUrl: avatarUrl ?? defaultAvatar,
+                    ),
+                  ),
+                );
+              },
               style: IconButton.styleFrom(
                 hoverColor: AppColors.primaryContainer.withOpacity(0.1),
               ),

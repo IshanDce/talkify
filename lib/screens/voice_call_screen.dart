@@ -195,9 +195,9 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> with SingleTickerProv
                       const SizedBox(height: 40),
                       // Call Actions
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 48.0, left: 40, right: 40),
+                        padding: const EdgeInsets.only(bottom: 48.0),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             // Decline Button
                             Column(
