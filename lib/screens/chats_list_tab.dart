@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:talkify_flutter_app/theme/app_theme.dart';
 import 'chat_screen.dart';
+import 'camera_screen.dart';
 
 class ChatsListTab extends StatefulWidget {
   const ChatsListTab({super.key});
@@ -32,11 +33,13 @@ class _ChatsListTabState extends State<ChatsListTab> {
         actions: [
           IconButton(
             icon: const Icon(Icons.camera_alt, color: AppColors.onSurfaceVariant),
-            onPressed: () {},
-          ),
-          IconButton(
-            icon: const Icon(Icons.edit, color: AppColors.onSurfaceVariant),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const CameraScreen(),
+                ),
+              );
+            },
           ),
           IconButton(
             icon: const Icon(Icons.search, color: AppColors.primary),
