@@ -10,8 +10,6 @@ class ChatsListTab extends StatefulWidget {
 }
 
 class _ChatsListTabState extends State<ChatsListTab> {
-  int _selectedFilterIndex = 0;
-  final List<String> _filters = ['All', 'Chats', 'Calls', 'Groups'];
 
   @override
   Widget build(BuildContext context) {
@@ -71,48 +69,7 @@ class _ChatsListTabState extends State<ChatsListTab> {
             ),
           ),
           
-          // Filter Pills
-          SizedBox(
-            height: 48,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              scrollDirection: Axis.horizontal,
-              itemCount: _filters.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final isSelected = _selectedFilterIndex == index;
-                return Center(
-                  child: GestureDetector(
-                    onTap: () => setState(() => _selectedFilterIndex = index),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primaryContainer : AppColors.surfaceContainerHigh,
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: isSelected
-                            ? [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 2,
-                                  offset: const Offset(0, 1),
-                                )
-                              ]
-                            : null,
-                      ),
-                      child: Text(
-                        _filters[index],
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              color: isSelected ? AppColors.onPrimaryContainer : AppColors.onSurfaceVariant,
-                            ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          
-          const SizedBox(height: 8),
+
           
           // Chat List
           Expanded(

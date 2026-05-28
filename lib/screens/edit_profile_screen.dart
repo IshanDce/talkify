@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:talkify_flutter_app/theme/app_theme.dart';
 
 class EditProfileScreen extends StatefulWidget {
-  const EditProfileScreen({super.key});
+  final bool showBackButton;
+  const EditProfileScreen({super.key, this.showBackButton = true});
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -27,10 +28,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         backgroundColor: AppColors.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.onSurfaceVariant),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: widget.showBackButton 
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back, color: AppColors.onSurfaceVariant),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            : null,
         title: Text(
           'Edit Profile',
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(

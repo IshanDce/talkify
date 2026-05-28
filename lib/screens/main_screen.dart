@@ -19,7 +19,7 @@ class _MainScreenState extends State<MainScreen> {
     const ChatsListTab(),
     const CallsHistoryTab(),
     const GroupsListTab(),
-    const ProfileTabPlaceholder(),
+    const EditProfileScreen(showBackButton: false),
   ];
 
   @override
@@ -89,20 +89,3 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
-class ProfileTabPlaceholder extends StatelessWidget {
-  const ProfileTabPlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ElevatedButton(
-        onPressed: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const EditProfileScreen()),
-          );
-        },
-        child: const Text('Edit Profile'),
-      ),
-    );
-  }
-}
