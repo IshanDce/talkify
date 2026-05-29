@@ -6,7 +6,9 @@ import 'groups_list_tab.dart';
 import 'calls_history_tab.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final Map<String, dynamic>? userData;
+
+  const MainScreen({super.key, this.userData});
 
   @override
   State<MainScreen> createState() => _MainScreenState();

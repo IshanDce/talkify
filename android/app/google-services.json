@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "470419527235",
+    "project_id": "talkify-5e83f",
+    "storage_bucket": "talkify-5e83f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:470419527235:android:57e6e164c50e7f631626f6",
+        "android_client_info": {
+          "package_name": "com.example.talkify_flutter_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_p4ClUkfin45UTqbVtp-vXmbe4KCtxkA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
